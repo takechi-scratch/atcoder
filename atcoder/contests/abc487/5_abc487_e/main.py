@@ -1,3 +1,5 @@
+# Codon動作確認済み
+
 from math import lcm
 
 
@@ -5,9 +7,6 @@ def N(x: int):
     MOD = 998244353
 
     return (pow(10, x, MOD) - 1) % MOD
-
-
-N(2)
 
 
 def solve():
@@ -20,7 +19,7 @@ def solve():
     now = 9
 
     A_cycle = -1
-    for i in range(1, A + 1):
+    for i in range(1, A + 100):
         if now in A_appeared:
             if now == 0:
                 A_cycle = i
@@ -33,7 +32,7 @@ def solve():
     B_cycle = -1
     B_appeared = set([0])
     now = 9
-    for i in range(1, B + 1):
+    for i in range(1, B + 100):
         if now in B_appeared:
             if now == 0:
                 B_cycle = i
@@ -56,6 +55,11 @@ def solve():
             return
 
         x = A_cycle * (K // (miss_cycle - 1) * miss_cycle + K % (miss_cycle - 1))
+
+        # これを忘れてたので注意！
+        if K % (miss_cycle - 1) == 0:
+            x -= A_cycle
+
         print(N(x))
 
 
